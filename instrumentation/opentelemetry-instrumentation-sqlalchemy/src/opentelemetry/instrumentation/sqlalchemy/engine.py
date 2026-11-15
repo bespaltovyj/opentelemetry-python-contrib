@@ -281,7 +281,7 @@ class EngineTracer:
             },
         )
 
-    def _pool_connect(self, _dbapi_connection, connection_record):
+    def _pool_connect(self, _dbapi_connection, _connection_record):
         self._add_idle_to_connection_usage(1)
 
     def _pool_close(self, _dbapi_connection, _connection_record):
@@ -293,7 +293,7 @@ class EngineTracer:
         self._add_idle_to_connection_usage(1)
 
     # Called when a connection is retrieved from the Pool.
-    def _pool_checkout(self, _dbapi_connection, connection_record, _connection_proxy):
+    def _pool_checkout(self, _dbapi_connection, _connection_record, _connection_proxy):
         self._add_idle_to_connection_usage(-1)
         self._add_used_to_connection_usage(1)
 
